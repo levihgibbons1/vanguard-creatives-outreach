@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanguard Creatives – Outreach Playbook</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #080808;
+      color: #e8e8e8;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 3.5rem 1.5rem 3rem;
+      text-align: center;
+      border-bottom: 1px solid #181818;
+      background: linear-gradient(180deg, #0f0f0f 0%, #080808 100%);
+    }
+
+    .wordmark {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    header h1 span {
+      background: linear-gradient(90deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      margin-top: 0.75rem;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-top: 2rem;
+      border: 1px solid #181818;
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stat-item {
+      flex: 1;
+      padding: 0.85rem 1rem;
+      background: #0e0e0e;
+      border-right: 1px solid #181818;
+      text-align: center;
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-item .val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .stat-item .lbl {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #383838;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* ── Container ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── Script card ── */
+    .script-card {
+      background: #0e0e0e;
+      border: 1px solid #222;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .script-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed, #a78bfa);
+    }
+
+    .script-phases {
+      display: flex;
+      border-bottom: 1px solid #141414;
+      overflow-x: auto;
+    }
+
+    .script-phase-tab {
+      padding: 0.85rem 1.25rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #333;
+      border-right: 1px solid #141414;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .script-phase-tab.active {
+      color: #818cf8;
+      background: #0d0d1a;
+    }
+
+    .script-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .script-block {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .script-block-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #383838;
+      width: 80px;
+      flex-shrink: 0;
+      padding-top: 2px;
+      line-height: 1.4;
+    }
+
+    .script-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .line-you {
+      background: #0d0d1a;
+      border: 1px solid #1e1e3a;
+      border-radius: 6px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.875rem;
+      color: #c7c8ff;
+      line-height: 1.5;
+    }
+
+    .line-them {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 6px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.875rem;
+      color: #666;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .line-tip {
+      background: #0c1a0c;
+      border: 1px solid #1a3a1a;
+      border-radius: 6px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.78rem;
+      color: #4a7a4a;
+      line-height: 1.4;
+    }
+
+    .script-divider {
+      height: 1px;
+      background: #141414;
+      margin: 0 -1.5rem;
+    }
+
+    /* ── Method cards ── */
+    .methods-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .method-card {
+      background: #0e0e0e;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .method-header {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid #141414;
+      background: #0a0a0a;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .method-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .method-icon.calls  { background: #0d0d1a; }
+    .method-icon.loom   { background: #1a0d1a; }
+    .method-icon.sms    { background: #0c1f18; }
+    .method-icon.vm     { background: #1a1a0c; }
+
+    .method-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ddd;
+    }
+
+    .method-badge {
+      margin-left: auto;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.18rem 0.4rem;
+      border-radius: 3px;
+    }
+
+    .method-badge.primary { background: #0d0d1a; color: #818cf8; }
+    .method-badge.best    { background: #0c1f18; color: #34d399; }
+
+    .method-body {
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .method-body li {
+      list-style: none;
+      font-size: 0.83rem;
+      color: #888;
+      display: flex;
+      gap: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .method-body li::before {
+      content: "–";
+      color: #333;
+      flex-shrink: 0;
+    }
+
+    /* SMS sequence */
+    .sms-sequence {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 1rem 1.1rem;
+    }
+
+    .sms-msg {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .sms-day {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #333;
+      letter-spacing: 0.5px;
+      width: 32px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .sms-text {
+      font-size: 0.8rem;
+      color: #777;
+      background: #111;
+      border: 1px solid #1a1a1a;
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    /* Voicemail */
+    .vm-body {
+      padding: 1rem 1.1rem;
+    }
+
+    .vm-script {
+      font-size: 0.83rem;
+      color: #777;
+      font-style: italic;
+      border-left: 2px solid #2a2a2a;
+      padding-left: 0.75rem;
+      line-height: 1.6;
+    }
+
+    /* ── Objections ── */
+    .objections {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .objection-card {
+      background: #0e0e0e;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .objection-q {
+      padding: 0.8rem 1.1rem;
+      background: #0a0a0a;
+      border-bottom: 1px solid #141414;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .obj-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #181818;
+      border: 1px solid #252525;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .obj-question {
+      font-size: 0.85rem;
+      color: #888;
+      font-style: italic;
+    }
+
+    .objection-a {
+      padding: 0.85rem 1.1rem;
+      font-size: 0.875rem;
+      color: #c7c8ff;
+      background: #0d0d1a;
+      border-left: 2px solid #2a2a4a;
+      margin: 0.75rem;
+      border-radius: 0 6px 6px 0;
+      line-height: 1.5;
+    }
+
+    /* ── KPIs ── */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+    }
+
+    .kpi-card {
+      background: #0e0e0e;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .kpi-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #333;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    /* ── Pro tips ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .tip-card {
+      background: #0e0e0e;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .tip-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tip-text {
+      font-size: 0.85rem;
+      color: #999;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 680px) {
+      .methods-grid { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(3, 1fr); }
+      .tips-grid { grid-template-columns: 1fr; }
+      .stats-bar { max-width: 100%; }
+      .script-block { flex-direction: column; gap: 0.5rem; }
+      .script-block-label { width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wordmark">Vanguard Creatives</div>
+    <h1>Outreach <span>Playbook</span></h1>
+    <p>Cold Calling · Loom · SMS · Objections · Daily Execution</p>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="val">50–80</div>
+        <div class="lbl">Calls/day</div>
+      </div>
+      <div class="stat-item">
+        <div class="val">12–20</div>
+        <div class="lbl">Demos/week</div>
+      </div>
+      <div class="stat-item">
+        <div class="val">40%+</div>
+        <div class="lbl">Show-up rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="val">$297</div>
+        <div class="lbl">Per close</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Cold Call Script -->
+    <div>
+      <div class="section-label">Cold Call Script — Vanguard Creatives Version</div>
+      <div class="script-card">
+        <div class="script-phases">
+          <div class="script-phase-tab active">Opening</div>
+          <div class="script-phase-tab">Transition</div>
+          <div class="script-phase-tab">Price Object.</div>
+          <div class="script-phase-tab">Book Demo</div>
+          <div class="script-phase-tab">Close Call</div>
+        </div>
+
+        <div class="script-body">
+
+          <!-- Opening -->
+          <div class="script-block">
+            <div class="script-block-label">Opening</div>
+            <div class="script-lines">
+              <div class="line-you">"Hey, is this [Name / Business Name]?"</div>
+              <div class="line-them">Yeah / Speaking</div>
+              <div class="line-you">"Hey [Name], what's up man — my buddy's mom Julie Becker referred me to you guys. She said you do really solid work. You're the owner, right?"</div>
+              <div class="line-tip">💡 They'll pause on "Julie" — just say: "Yeah she's my mom's friend, I've never actually met her but she raved about your work."</div>
+            </div>
+          </div>
+
+          <div class="script-divider"></div>
+
+          <!-- Transition -->
+          <div class="script-block">
+            <div class="script-block-label">Transition</div>
+            <div class="script-lines">
+              <div class="line-you">"Sweet! Yeah she told me to give you a call — said you guys don't really have a strong website or anything pulling in extra calls?"</div>
+              <div class="line-them">"We don't have one" / "We have a basic one"</div>
+              <div class="line-you">"Got it. Look, I don't want to waste your time. I just started Vanguard Creatives — we build done-for-you marketing systems for local businesses. Right now I'm offering it super cheap because I'm building up case studies. Would you be against me building out a custom website draft for you real quick so you can see what it looks like?"</div>
+            </div>
+          </div>
+
+          <div class="script-divider"></div>
+
+          <!-- Price Early -->
+          <div class="script-block">
+            <div class="script-block-label">Price Early</div>
+            <div class="script-lines">
+              <div class="line-them">"How much is it?"</div>
+              <div class="line-you">"I cover hosting and everything. It's just $297 a month. Super simple — like Netflix. No big upfront fees."</div>
+            </div>
+          </div>
+
+          <div class="script-divider"></div>
+
+          <!-- Book Demo -->
+          <div class="script-block">
+            <div class="script-block-label">Book Demo</div>
+            <div class="script-lines">
+              <div class="line-you">"If you've got 10–15 minutes today or tomorrow I can walk you through the draft I build for you and show you exactly how it gets more calls. Sound fair?"</div>
+              <div class="line-you">"How's 2pm today or 11am tomorrow — what works better?"</div>
+              <div class="line-you">"Besides a random zombie apocalypse, any reason you wouldn't make it?"</div>
+              <div class="line-tip">💡 Always give two specific times. Never ask open-ended "when are you free?"</div>
+            </div>
+          </div>
+
+          <div class="script-divider"></div>
+
+          <!-- Close Call -->
+          <div class="script-block">
+            <div class="script-block-label">Close Call</div>
+            <div class="script-lines">
+              <div class="line-you">"Awesome, I'll shoot you a quick text with the Zoom link. At the very least you'll get a free audit of what your competitors are doing online. Talk soon!"</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Outreach Methods -->
+    <div>
+      <div class="section-label">Daily Outreach Methods</div>
+      <div class="methods-grid">
+
+        <!-- Cold Calling -->
+        <div class="method-card">
+          <div class="method-header">
+            <div class="method-icon calls">📞</div>
+            <div class="method-title">Cold Calling</div>
+            <span class="method-badge primary">Primary</span>
+          </div>
+          <ul class="method-body">
+            <li>2–3 hours/day · 50–80 calls → 8–12 conversations → 3–5 demos</li>
+            <li>Best times: 9–11am &amp; 2–4pm (avoid lunch)</li>
+            <li>Use your phone + headset. Smile while talking.</li>
+          </ul>
+        </div>
+
+        <!-- Loom -->
+        <div class="method-card">
+          <div class="method-header">
+            <div class="method-icon loom">🎥</div>
+            <div class="method-title">Loom Video Outreach</div>
+            <span class="method-badge best">Best Converter</span>
+          </div>
+          <ul class="method-body">
+            <li>60–90 second personalized Loom after call or standalone</li>
+            <li>Show their Google listing + a mock of their new site</li>
+            <li>End with CTA: "Want me to build the real one? Jump on a quick Zoom."</li>
+          </ul>
+        </div>
+
+        <!-- SMS -->
+        <div class="method-card" style="grid-column: span 2">
+          <div class="method-header">
+            <div class="method-icon sms">💬</div>
+            <div class="method-title">SMS Follow-Up Sequence</div>
+          </div>
+          <div class="sms-sequence">
+            <div class="sms-msg">
+              <div class="sms-day">Day 0</div>
+              <div class="sms-text">"Hey [Name], it was great chatting — here's the Loom with your custom site draft [link]"</div>
+            </div>
+            <div class="sms-msg">
+              <div class="sms-day">Day 1</div>
+              <div class="sms-text">"Quick question — did you get a chance to watch the Loom?"</div>
+            </div>
+            <div class="sms-msg">
+              <div class="sms-day">Day 3</div>
+              <div class="sms-text">Send case study video of another local business client</div>
+            </div>
+            <div class="sms-msg">
+              <div class="sms-day">Day 5</div>
+              <div class="sms-text">"Still think this could help get you more calls?"</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voicemail -->
+        <div class="method-card" style="grid-column: span 2">
+          <div class="method-header">
+            <div class="method-icon vm">📳</div>
+            <div class="method-title">Voicemail Script</div>
+          </div>
+          <div class="vm-body">
+            <div class="vm-script">"Hey [Name], this is [Your Name] with Vanguard Creatives. My buddy's mom Julie said you do great work and I wanted to show you something that's getting other local businesses extra emergency calls. Give me a quick call back when you can — won't take long."</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Objections -->
+    <div>
+      <div class="section-label">Objection Handlers</div>
+      <div class="objections">
+
+        <div class="objection-card">
+          <div class="objection-q">
+            <div class="obj-num">1</div>
+            <div class="obj-question">"We already get enough calls / have a website"</div>
+          </div>
+          <div class="objection-a">"Totally get it man, a lot of businesses say that. The ones I'm working with use this to charge higher rates and never miss calls at night. Want to see how it looks for you?"</div>
+        </div>
+
+        <div class="objection-card">
+          <div class="objection-q">
+            <div class="obj-num">2</div>
+            <div class="obj-question">"Too expensive"</div>
+          </div>
+          <div class="objection-a">"I hear that. Most businesses charge $250–$600+ per job. At $297/month, if this gets you just one extra job every couple months you're way ahead. If it doesn't, you're in the same spot. Want to see the draft?"</div>
+        </div>
+
+        <div class="objection-card">
+          <div class="objection-q">
+            <div class="obj-num">3</div>
+            <div class="obj-question">"Not interested"</div>
+          </div>
+          <div class="objection-a">"No worries at all. Mind if I send you a quick 60-second Loom showing what I built anyway? No strings."</div>
+        </div>
+
+        <div class="objection-card">
+          <div class="objection-q">
+            <div class="obj-num">4</div>
+            <div class="obj-question">"Send me info"</div>
+          </div>
+          <div class="objection-a">"Happy to — but honestly it's way easier if I just show you the actual site I built for you. Takes 10 minutes. When are you free?"</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div>
+      <div class="section-label">Weekly KPIs — Phase 1 Solo</div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-val">300–400</div>
+          <div class="kpi-label">Calls/week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">50+</div>
+          <div class="kpi-label">Looms/week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">12–20</div>
+          <div class="kpi-label">Demos booked</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">40%+</div>
+          <div class="kpi-label">Show-up rate</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">4–7</div>
+          <div class="kpi-label">Closes/month</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pro Tips -->
+    <div>
+      <div class="section-label">Pro Tips</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">🧠</div>
+          <div class="tip-text">Sound like a normal person, not a salesman. Casual and relaxed wins every time.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🔁</div>
+          <div class="tip-text">Follow up 5–11 times. Most sales happen after the 3rd–5th touch — persistence is the edge.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🪝</div>
+          <div class="tip-text">Always lead with the free custom draft. It's your strongest hook — use it in every channel.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🎙️</div>
+          <div class="tip-text">Record your own calls and review them daily. Small tweaks compound fast.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
